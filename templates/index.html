@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReAct + Reflection Agent</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#14142b}
+textarea{width:100%;box-sizing:border-box;padding:.7rem;font:inherit}
+button{padding:.6rem 1.4rem;background:#4f46e5;color:#fff;border:0;border-radius:99px;font:inherit}
+label{margin-right:1rem}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4fa;padding:.8rem;border-radius:8px;border-left:4px solid #999}
+.Observation{border-color:#0a8f5b}.Reflection{border-color:#d97706}.Model{border-color:#4f46e5}
+.error{color:#b91c1c}
+</style>
+</head>
+<body>
+<h1>ReAct + Reflection Agent</h1>
+<p>Pure Python control loop with a calculator, live weather and exchange rates.</p>
+<form method="post">
+<textarea name="question" rows="3" maxlength="300" required
+ placeholder="Convert 250 USD to PKR and add 5% tax">{{ question }}</textarea>
+<p><label><input type="checkbox" name="reflection" {% if reflection %}checked{% endif %}> Reflection</label>
+<label><input type="checkbox" name="fail" {% if fail %}checked{% endif %}> Simulate one API failure</label></p>
+<button>Run agent</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}
+<h2>Answer</h2>
+<p><strong>{{ result.answer }}</strong></p>
+<p>Status: {{ result.status }} · LLM calls: {{ result.llm_calls }} · Tool errors: {{ result.tool_errors }} · Reflections: {{ result.reflections }}</p>
+<h2>Trace</h2>
+{% for kind, text in result.steps %}<pre class="{{ kind }}"><b>{{ kind }}</b>
+{{ text }}</pre>{% endfor %}
+{% endif %}
+</body>
+</html>
