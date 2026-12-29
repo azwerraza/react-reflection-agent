@@ -1,9 +1,11 @@
-"""Command line entry point for the ReAct + Reflection agent."""
+"""Command line:  python main.py "What is 17% of 2450?" """
 import argparse
 import logging
+
 from agent.core import ReActAgent
 from agent.llm import GeminiLLM, LLMError
 from agent.tools import build_registry, fetch_json, flaky
+
 
 def main():
     args = argparse.ArgumentParser(description="ReAct + Reflection agent")
@@ -22,6 +24,7 @@ def main():
     for kind, text in result.steps:
         print(f"[{kind}] {text}\n")
     print(f"ANSWER ({result.status}): {result.answer}")
+
 
 if __name__ == "__main__":
     main()

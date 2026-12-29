@@ -1,12 +1,16 @@
 """Small web interface (Flask), deployable on Vercel."""
 import logging
 import os
+
 from flask import Flask, render_template, request
+
 from agent.core import ReActAgent
 from agent.llm import GeminiLLM, LLMError
 from agent.tools import build_registry, fetch_json, flaky
+
 logging.basicConfig(level=logging.INFO)
 app = Flask(__name__)
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -28,6 +32,7 @@ def index():
                 error = str(exc)
     return render_template("index.html", question=question, reflection=reflection,
                            fail=fail, result=result, error=error)
+
 
 if __name__ == "__main__":
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
