@@ -25,6 +25,9 @@ The model defaults to `gemini-3.8-flash`; change it with the `GEMINI_MODEL` vari
 
 Anyone with the link uses your free quota. Never commit the key.
 
+## Calculator
+Supports + - * / // % **, sqrt, log, log10, abs and round.
+
 ## How it works
     question -> LLM -> parse -> tool -> Observation -> LLM -> ... -> Final Answer
                                  | error                          |
@@ -72,4 +75,3 @@ reflection is generally better.
 - Mahnoor237: Tests, web app, UI and command-line runner
 - muniza332: Evaluation and documentation
 
-We developed the project together on one laptop.
