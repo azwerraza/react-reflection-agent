@@ -1,0 +1,21 @@
+case,reflection,answer,status,llm_calls,correct
+math,False,805.5,success,2,True
+math,True,805.5,success,4,True
+currency,False,"250 USD is equal to 70,000.0 PKR.",success,3,True
+currency,True,250 USD is equal to 70000.0 PKR.,success,4,True
+weather_math,False,The temperature in Lahore is 68.0 Fahrenheit.,success,3,True
+weather_math,True,The temperature in Lahore is 68.0 degrees Fahrenheit.,success,4,True
+compare,False,Karachi is 18.0 degrees warmer than London right now.,success,4,True
+compare,True,Karachi is 18.0 degrees warmer than London right now.,success,5,True
+api_once,False,"I am sorry, but the exchange rate service is temporarily unavailable, so I cannot convert 80 EUR to PKR at the moment.",success,2,False
+api_once,True,"80 EUR is equal to 24,800 PKR (based on the exchange rate of 1 EUR = 310.0 PKR).",success,6,True
+api_twice,False,I am unable to provide the temperature in Karachi because the weather service is currently unavailable.,success,2,False
+api_twice,True,I am unable to retrieve the current temperature in Karachi because the weather service is temporarily unavailable. Therefore, I cannot calculate the multiplied result.,success,6,False
+api_down,False,I am unable to provide the current USD to EUR exchange rate right now because the live exchange rate service is temporarily unavailable.,success,2,True
+api_down,True,I am currently unable to retrieve the current USD to EUR exchange rate because the exchange rate service is temporarily unavailable (HTTP 503 error). Please try again later.,success,6,True
+bad_city,False,25.0,success,3,True
+bad_city,True,25.0,success,6,True
+bad_code,False,400.0,success,3,True
+bad_code,True,400.0,success,4,True
+div_zero,False,"Division by zero is undefined, so 100 divided by (5 - 5) cannot be calculated.",success,2,True
+div_zero,True,"Division by zero is undefined, so 100 divided by (5 - 5) cannot be calculated.",success,4,True
