@@ -3,6 +3,7 @@ import logging
 import os
 import re
 import time
+
 from google import genai
 from google.genai import errors, types
 
@@ -10,8 +11,10 @@ log = logging.getLogger(__name__)
 DEFAULT_MODEL = "gemini-3.8-flash"
 RETRYABLE = {429, 500, 503}
 
+
 class LLMError(Exception):
     pass
+
 
 class GeminiLLM:
     def __init__(self, client=None, model=None, max_retries=4, max_delay=60, sleep=time.sleep):
@@ -25,10 +28,14 @@ class GeminiLLM:
         self.max_retries, self.max_delay, self.sleep = max_retries, max_delay, sleep
 
     def generate(self, system: str, prompt: str) -> str:
-        config = types.GenerateContentConfig(system_instruction=system, stop_sequences=["\nObservation:"])
+        config = types.GenerateContentConfig(
+            system_instruction=system,
+            # Stop the model from inventing its own observations.
+            stop_sequences=["\nObservation:"])
         for attempt in range(self.max_retries + 1):
             try:
-                response = self.client.models.generate_content(model=self.model, contents=prompt, config=config)
+                response = self.client.models.generate_content(
+                    model=self.model, contents=prompt, config=config)
                 return response.text or ""
             except errors.APIError as exc:
                 if exc.code not in RETRYABLE or attempt == self.max_retries:
