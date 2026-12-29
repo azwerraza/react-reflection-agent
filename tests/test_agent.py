@@ -116,3 +116,11 @@ def test_evaluation_checker():
     assert len(CASES) == 10
     assert is_correct("It is 70,000 PKR.", 70000, [])
     assert not is_correct("It is 7 PKR.", 70000, [])
+
+
+
+
+def test_calculator_functions():
+    assert calculator("sqrt(16)") == "4.0"
+    assert calculator("abs(-5)") == "5"
+    assert calculator("10 % 3") == "1"
