@@ -71,7 +71,7 @@ With one run per query, a one-case difference is weak evidence, not proof that
 reflection is generally better.
 
 ## Team Members
-- azwerraza: Agent core, LLM and tools
-- Mahnoor237: Tests, web app, UI and command-line runner
-- muniza332: Evaluation and documentation
+- azwerraza: Initial implementation; agent core, LLM and tools
+- Mahnoor237: Tests; improvements to web app, UI and CLI; README
+- muniza332: Evaluation and documentation updates
 
