@@ -124,3 +124,18 @@ def test_calculator_functions():
     assert calculator("sqrt(16)") == "4.0"
     assert calculator("abs(-5)") == "5"
     assert calculator("10 % 3") == "1"
+def test_agent_recovers_from_invalid_model_response():
+    llm = FakeLLM("Invalid response", FINAL, "OK")
+
+    result = ReActAgent(
+        llm,
+        build_registry(fixed_fetch)
+    ).run("q")
+
+    assert result.status == "success"
+    assert result.answer == "42"
+    assert result.llm_calls == 3
+    assert any(
+        kind == "Observation" and "ERROR:" in message
+        for kind, message in result.steps
+    )
